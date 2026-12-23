@@ -1,15 +1,14 @@
-# FRONTEND (Node/NPM)
+# Node / Electron
 node_modules/
-
-package-lock.json
-package.json
+app/dist/
 nohup.out
+
+# Secrets & local credentials
 .env
-.venv/
 service-account.json
-venv/
-__pycache__/
-haleph.db
-dist
-haleph.exe
-haleph.AppImage
+.legacy-secrets/
+
+# Build artifacts
+*.AppImage
+*.exe
+*.zip

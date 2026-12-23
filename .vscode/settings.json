@@ -1,0 +1,10 @@
+{
+  // Material Icon Theme: folder icons for names the theme doesn't know.
+  // Standard names (src, core, ai, ui, assets, build, dist, docs, js) already
+  // get icons natively.
+  "material-icon-theme.folders.associations": {
+    "connectors": "connection",
+    "capabilities": "plugin",
+    "version-control": "archive"
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- The UI talks only to the main process via IPC; nothing external loads here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>HALeph</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="sidebar">
+    <div id="header">
+      <div id="header-left">
+        <canvas id="logo-canvas" width="64" height="64"></canvas>
+        <h1>HALeph</h1>
+      </div>
+      <div id="header-buttons">
+        <button class="icon-btn" id="btn-settings" title="Configuración">⚙</button>
+        <button class="icon-btn" id="btn-close" title="Ocultar (Ctrl+Alt+Space)">✕</button>
+      </div>
+    </div>
+
+    <div id="tab-bar">
+      <button class="tab-btn active" data-tab="feed">Actividad</button>
+      <button class="tab-btn" data-tab="history">Historial</button>
+      <button class="tab-btn" data-tab="config">Configuración</button>
+    </div>
+
+    <!-- Page 1: activity feed + declarative report bar -->
+    <div class="tab-panel active" id="panel-feed" data-tab="feed">
+      <div id="feed"></div>
+    </div>
+
+    <!-- Page 2: executed plans + local productivity log -->
+    <div class="tab-panel" id="panel-history" data-tab="history">
+      <div id="productivity-summary"></div>
+      <button class="ghost-btn" id="btn-clear-history">Limpiar historial</button>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- Page 3: configuration -->
+    <div class="tab-panel" id="panel-config" data-tab="config">
+      <div id="settings-body">
+        <div class="cfg-section">
+          <div class="cfg-label-sm">Modelo de IA</div>
+          <label class="cfg-field-label">Proveedor</label>
+          <select class="cfg-input" id="cfg-llm-provider">
+            <option value="ollama">Ollama (local)</option>
+            <option value="claude">Claude API</option>
+          </select>
+          <label class="cfg-field-label">Modelo</label>
+          <input class="cfg-input" id="cfg-llm-model" type="text" placeholder="qwen2.5:7b" />
+          <label class="cfg-field-label">URL base (Ollama)</label>
+          <input class="cfg-input" id="cfg-llm-baseurl" type="text" placeholder="http://localhost:11434/v1" />
+          <label class="cfg-field-label">API key de Anthropic (solo Claude)</label>
+          <input class="cfg-input" id="cfg-llm-anthropic" type="password" placeholder="sk-ant-…" />
+        </div>
+
+        <!-- Built at runtime from each connector's authFields -->
+        <div id="cfg-connectors"></div>
+
+        <div class="cfg-section">
+          <div class="cfg-label-sm">Capacidades</div>
+          <div id="cfg-capabilities-list"></div>
+          <label class="cfg-field-label">Generar nueva capacidad (describí el comportamiento)</label>
+          <textarea class="cfg-input" id="cfg-cap-description" rows="3"
+            placeholder="Ej: cuando el foco de Rize baje de 4 horas semanales, correr las tareas de Notion sin margen"></textarea>
+          <div class="cfg-btn-row">
+            <button class="ghost-btn" id="cfg-cap-generate">Generar con IA</button>
+            <button class="ghost-btn" id="cfg-cap-folder">Abrir carpeta</button>
+          </div>
+          <div class="cfg-save-msg" id="cfg-cap-msg"></div>
+        </div>
+
+        <div class="cfg-section">
+          <div class="cfg-label-sm">APIs personalizadas (OpenAPI)</div>
+          <div id="cfg-apis-list"></div>
+          <label class="cfg-field-label">Nombre</label>
+          <input class="cfg-input" id="cfg-api-name" type="text" placeholder="mi_api" />
+          <label class="cfg-field-label">URL base</label>
+          <input class="cfg-input" id="cfg-api-baseurl" type="text" placeholder="https://api.ejemplo.com" />
+          <label class="cfg-field-label">URL del spec (opcional — se autodetecta)</label>
+          <input class="cfg-input" id="cfg-api-specurl" type="text" placeholder="https://api.ejemplo.com/openapi.json" />
+          <label class="cfg-field-label">Header de autorización (opcional)</label>
+          <input class="cfg-input" id="cfg-api-auth" type="password" placeholder="Bearer xxx" />
+          <button class="ghost-btn" id="cfg-api-discover">Descubrir API</button>
+          <div class="cfg-save-msg" id="cfg-api-msg"></div>
+        </div>
+
+        <button class="primary-btn" id="cfg-save-btn">Guardar</button>
+        <div class="cfg-save-msg" id="cfg-save-msg"></div>
+      </div>
+    </div>
+
+    <!-- Declarative report bar — the user states a fact, not a message -->
+    <div id="report-area">
+      <textarea id="report-input" rows="2"
+        placeholder="Describí qué cambió en el proyecto…"></textarea>
+      <button id="report-btn">Reportar</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
